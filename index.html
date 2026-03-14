@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Martí Buscà Torras</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;1,9..144,300;1,9..144,400&family=Geist+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --bg:     #F8F7F4;
+  --ink:    #1C1C1A;
+  --muted:  #888580;
+  --border: #E2DED8;
+  --accent: #3D5A3E;
+  --alight: #EDF2ED;
+}
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--bg);
+  color: var(--ink);
+  font-family: 'Geist Mono', monospace;
+  font-weight: 300;
+  font-size: 13px;
+  line-height: 1.75;
+  cursor: none;
+  overflow-x: hidden;
+}
+
+#cur  { position:fixed; width:7px; height:7px; background:var(--ink); border-radius:50%; pointer-events:none; z-index:9999; transform:translate(-50%,-50%); transition:transform .12s; }
+#curR { position:fixed; width:30px; height:30px; border:1px solid var(--ink); border-radius:50%; pointer-events:none; z-index:9998; transform:translate(-50%,-50%); opacity:.25; transition:opacity .2s,width .2s,height .2s; }
+
+nav {
+  position:fixed; top:0; left:0; right:0; z-index:100;
+  display:flex; justify-content:space-between; align-items:center;
+  padding:22px 52px;
+  transition:background .3s,border-color .3s;
+  border-bottom:1px solid transparent;
+}
+nav.on { background:var(--bg); border-color:var(--border); }
+.nav-logo { font-family:'Fraunces',serif; font-size:18px; font-weight:300; text-decoration:none; color:var(--ink); }
+.nav-links { display:flex; gap:28px; }
+.nav-links a { font-size:10px; letter-spacing:.14em; text-transform:uppercase; text-decoration:none; color:var(--muted); transition:color .2s; }
+.nav-links a:hover { color:var(--ink); }
+
+.wrap { max-width:1060px; margin:0 auto; padding:0 52px; }
+
+/* Hero */
+.hero { min-height:100vh; display:flex; flex-direction:column; justify-content:flex-end; padding-top:130px; padding-bottom:64px; }
+
+.chip { display:inline-flex; align-items:center; gap:8px; font-size:10px; letter-spacing:.1em; text-transform:uppercase; color:var(--accent); background:var(--alight); padding:5px 13px; margin-bottom:28px; width:fit-content; }
+.dot { width:6px; height:6px; background:var(--accent); border-radius:50%; animation:blink 2s ease infinite; }
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.25} }
+
+.hero-title { font-family:'Fraunces',serif; font-size:clamp(56px,8vw,116px); font-weight:300; line-height:.93; letter-spacing:-.02em; margin-bottom:44px; }
+.hero-title em { font-style:italic; }
+
+.hero-row { display:grid; grid-template-columns:1fr 1fr; gap:40px; align-items:end; padding-top:36px; border-top:1px solid var(--border); }
+.hero-bio { color:var(--muted); line-height:1.95; max-width:400px; }
+.hero-meta { display:flex; flex-direction:column; gap:10px; align-items:flex-end; }
+.meta-line { display:flex; gap:14px; font-size:11px; }
+.meta-k { color:var(--muted); text-transform:uppercase; letter-spacing:.08em; }
+
+/* Sections */
+.sec { padding:108px 0; }
+.sec-label { font-size:10px; letter-spacing:.2em; text-transform:uppercase; color:var(--accent); margin-bottom:44px; display:flex; align-items:center; gap:14px; }
+.sec-label::before { content:''; width:22px; height:1px; background:var(--accent); }
+
+/* Experience */
+.exp-item { padding:30px 0; border-top:1px solid var(--border); display:grid; grid-template-columns:1fr auto; gap:24px; }
+.exp-item:last-child { border-bottom:1px solid var(--border); }
+.exp-title { font-family:'Fraunces',serif; font-size:22px; font-weight:300; margin-bottom:4px; }
+.exp-sub { font-size:11px; color:var(--muted); margin-bottom:14px; }
+.exp-bullets { list-style:none; display:flex; flex-direction:column; gap:5px; }
+.exp-bullets li { color:var(--muted); font-size:12px; padding-left:16px; position:relative; }
+.exp-bullets li::before { content:'—'; position:absolute; left:0; color:var(--accent); }
+.exp-date { font-size:11px; color:var(--muted); white-space:nowrap; padding-top:4px; }
+
+/* Projects */
+#proyectos { background:var(--ink); }
+#proyectos .sec-label { color:rgba(255,255,255,.35); }
+#proyectos .sec-label::before { background:rgba(255,255,255,.35); }
+
+.proj-grid { display:grid; grid-template-columns:1fr 1fr; gap:2px; }
+.proj-card { background:#222220; padding:36px 32px; display:flex; flex-direction:column; gap:14px; transition:background .25s; text-decoration:none; color:inherit; }
+.proj-card:hover { background:#2c2c2a; }
+.proj-card:hover .proj-arrow { transform:translate(3px,-3px); }
+.proj-icon { font-size:22px; }
+.proj-name { font-family:'Fraunces',serif; font-size:22px; font-weight:300; color:rgba(255,255,255,.92); line-height:1.1; }
+.proj-desc { font-size:12px; color:rgba(255,255,255,.4); line-height:1.85; }
+.proj-footer { display:flex; justify-content:space-between; align-items:center; margin-top:auto; padding-top:16px; border-top:1px solid rgba(255,255,255,.07); }
+.proj-tags { display:flex; gap:6px; flex-wrap:wrap; }
+.proj-tag { font-size:9px; letter-spacing:.09em; text-transform:uppercase; color:rgba(255,255,255,.3); border:1px solid rgba(255,255,255,.1); padding:3px 8px; }
+.proj-arrow { font-size:16px; color:var(--accent); transition:transform .2s; }
+
+/* Education */
+.edu-item { display:grid; grid-template-columns:1fr auto; padding:22px 0; border-top:1px solid var(--border); gap:20px; align-items:baseline; }
+.edu-item:last-child { border-bottom:1px solid var(--border); }
+.edu-name { font-family:'Fraunces',serif; font-size:19px; font-weight:300; margin-bottom:2px; }
+.edu-place { font-size:11px; color:var(--muted); }
+.edu-year { font-size:11px; color:var(--muted); white-space:nowrap; }
+
+/* Skills */
+.skills-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:2px; background:var(--border); }
+.skill-block { background:var(--bg); padding:28px 24px; }
+.skill-h { font-size:9px; letter-spacing:.15em; text-transform:uppercase; color:var(--accent); margin-bottom:14px; }
+.skill-item { font-size:12px; color:var(--ink); padding:7px 0; border-bottom:1px solid var(--border); display:flex; justify-content:space-between; }
+.skill-item:last-child { border-bottom:none; }
+.skill-level { font-size:10px; color:var(--muted); }
+
+/* Contact */
+#contacto { background:#fff; }
+.contact-grid { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:end; }
+.contact-title { font-family:'Fraunces',serif; font-size:clamp(40px,5vw,76px); font-weight:300; line-height:.95; margin-bottom:20px; }
+.contact-title em { font-style:italic; }
+.contact-sub { color:var(--muted); line-height:1.9; }
+.contact-links { display:flex; flex-direction:column; gap:10px; }
+.contact-link { display:flex; justify-content:space-between; align-items:center; padding:16px 22px; border:1px solid var(--border); text-decoration:none; color:var(--ink); font-size:12px; transition:all .2s; }
+.contact-link:hover { background:var(--ink); color:#fff; border-color:var(--ink); }
+.contact-link span { font-size:10px; color:var(--muted); letter-spacing:.1em; text-transform:uppercase; }
+.contact-link:hover span { color:rgba(255,255,255,.4); }
+
+footer { padding:26px 52px; border-top:1px solid var(--border); display:flex; justify-content:space-between; font-size:11px; color:var(--muted); }
+
+/* Animations */
+.up { opacity:0; transform:translateY(20px); transition:opacity .72s ease,transform .72s ease; }
+.up.in { opacity:1; transform:none; }
+.d1{transition-delay:.08s} .d2{transition-delay:.16s} .d3{transition-delay:.24s} .d4{transition-delay:.32s}
+
+@media(max-width:720px){
+  nav { padding:18px 24px; }
+  .wrap { padding:0 24px; }
+  footer { padding:22px 24px; flex-direction:column; gap:6px; }
+  .hero-row,.contact-grid { grid-template-columns:1fr; }
+  .hero-meta { align-items:flex-start; }
+  .proj-grid,.skills-grid { grid-template-columns:1fr; }
+  .exp-item,.edu-item { grid-template-columns:1fr; }
+  .exp-date,.edu-year { display:none; }
+}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="curR"></div>
+
+<nav id="nav">
+  <a href="#" class="nav-logo">Martí B.</a>
+  <div class="nav-links">
+    <a href="#experiencia">Experiencia</a>
+    <a href="#proyectos">Proyectos</a>
+    <a href="#educacion">Formación</a>
+    <a href="#contacto">Contacto</a>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="wrap">
+    <div class="chip up"><div class="dot"></div>Disponible · Mataró, Catalunya</div>
+    <h1 class="hero-title up d1">Martí<br><em>Buscà</em><br>Torras</h1>
+    <div class="hero-row">
+      <p class="hero-bio up d2">
+        Estudiante de Estadística Aplicada en la UAB. Aprendo haciendo: automatizaciones con Make, extensiones de Chrome, herramientas con IA. Organizado, con iniciativa y buena actitud para el trato con el público y el trabajo en equipo.
+      </p>
+      <div class="hero-meta up d3">
+        <div class="meta-line"><span class="meta-k">Grado</span><span>Estadística Aplicada · UAB</span></div>
+        <div class="meta-line"><span class="meta-k">Año</span><span>1º · Sep 2025</span></div>
+        <div class="meta-line"><span class="meta-k">Email</span><span>Mrtbusca@gmail.com</span></div>
+        <div class="meta-line"><span class="meta-k">Tel</span><span>+34 621 194 202</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="experiencia">
+  <div class="wrap">
+    <div class="sec-label up">Experiencia</div>
+
+    <div class="exp-item up d1">
+      <div>
+        <div class="exp-title">Clases particulares de Matemáticas</div>
+        <div class="exp-sub">Biblioteca Popular · Mataró</div>
+        <ul class="exp-bullets">
+          <li>Preparación y estructuración de sesiones adaptadas al nivel de la alumna.</li>
+          <li>Explicación clara de conceptos y resolución de dudas en tiempo real.</li>
+          <li>Seguimiento del progreso y ajuste del ritmo según las necesidades.</li>
+        </ul>
+      </div>
+      <div class="exp-date">Sep 2024 – Actualidad</div>
+    </div>
+
+    <div class="exp-item up d2">
+      <div>
+        <div class="exp-title">Reventa de artículos de segunda mano</div>
+        <div class="exp-sub">Wallapop y Vinted</div>
+        <ul class="exp-bullets">
+          <li>Gestión autónoma de inventario, compras y publicaciones en dos plataformas.</li>
+          <li>Redacción de descripciones y fotografía de producto para maximizar conversión.</li>
+          <li>Atención al cliente y resolución de incidencias de forma profesional.</li>
+        </ul>
+      </div>
+      <div class="exp-date">Feb 2023 – Actualidad</div>
+    </div>
+
+  </div>
+</section>
+
+<section class="sec" id="proyectos">
+  <div class="wrap">
+    <div class="sec-label up">Proyectos personales</div>
+    <div class="proj-grid">
+
+      <a href="#" class="proj-card up d1">
+        <div class="proj-icon">⚙️</div>
+        <div class="proj-name">Automatizaciones con Make</div>
+        <div class="proj-desc">Flujos automatizados para capturar y centralizar datos directamente en Google Sheets, eliminando trabajo manual repetitivo.</div>
+        <div class="proj-footer">
+          <div class="proj-tags">
+            <span class="proj-tag">Make</span>
+            <span class="proj-tag">Google Sheets</span>
+            <span class="proj-tag">No-code</span>
+          </div>
+          <span class="proj-arrow">↗</span>
+        </div>
+      </a>
+
+      <a href="#" class="proj-card up d2">
+        <div class="proj-icon">🧩</div>
+        <div class="proj-name">Extensiones de Chrome</div>
+        <div class="proj-desc">Desarrollo de extensiones bajo Manifest V3: herramientas de productividad con IA integrada, grabadores de pantalla y asistentes de escritura.</div>
+        <div class="proj-footer">
+          <div class="proj-tags">
+            <span class="proj-tag">Chrome MV3</span>
+            <span class="proj-tag">JavaScript</span>
+            <span class="proj-tag">Claude API</span>
+          </div>
+          <span class="proj-arrow">↗</span>
+        </div>
+      </a>
+
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="educacion">
+  <div class="wrap">
+    <div class="sec-label up">Formación</div>
+
+    <div class="edu-item up d1">
+      <div><div class="edu-name">Grado en Estadística Aplicada</div><div class="edu-place">Universitat Autònoma de Barcelona (UAB)</div></div>
+      <div class="edu-year">Sep 2025 – Actualidad</div>
+    </div>
+    <div class="edu-item up d2">
+      <div><div class="edu-name">Bachillerato Científico</div><div class="edu-place">Institut Damià Campeny, Mataró</div></div>
+      <div class="edu-year">2023 – 2025</div>
+    </div>
+    <div class="edu-item up d3">
+      <div><div class="edu-name">Curso Intensivo de Inglés B1</div><div class="edu-place">Escola Oficial d'Idiomes del Maresme</div></div>
+      <div class="edu-year">Verano 2023</div>
+    </div>
+    <div class="edu-item up d4">
+      <div><div class="edu-name">Educació Secundària Obligatòria</div><div class="edu-place">Institut Damià Campeny, Mataró</div></div>
+      <div class="edu-year">2019 – 2023</div>
+    </div>
+
+  </div>
+</section>
+
+<section class="sec" style="padding-top:0">
+  <div class="wrap">
+    <div class="sec-label up">Habilidades e Idiomas</div>
+    <div class="skills-grid up d1">
+
+      <div class="skill-block">
+        <div class="skill-h">Lenguajes y herramientas</div>
+        <div class="skill-item">Python</div>
+        <div class="skill-item">R</div>
+        <div class="skill-item">LaTeX</div>
+        <div class="skill-item">Excel / Google Sheets</div>
+        <div class="skill-item">Make (automatizaciones)</div>
+      </div>
+
+      <div class="skill-block">
+        <div class="skill-h">Ofimática y diseño</div>
+        <div class="skill-item">Word / PowerPoint</div>
+        <div class="skill-item">Google Docs / Slides</div>
+        <div class="skill-item">Canva</div>
+        <div class="skill-item">CapCut</div>
+      </div>
+
+      <div class="skill-block">
+        <div class="skill-h">Idiomas</div>
+        <div class="skill-item">Catalán <span class="skill-level">Nativo</span></div>
+        <div class="skill-item">Castellano <span class="skill-level">Nativo</span></div>
+        <div class="skill-item">Inglés <span class="skill-level">B1</span></div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="sec" id="contacto">
+  <div class="wrap">
+    <div class="contact-grid">
+      <div>
+        <div class="sec-label up">Contacto</div>
+        <h2 class="contact-title up d1">Hablemos<br><em>cuando quieras</em></h2>
+        <p class="contact-sub up d2">Abierto a trabajos en hostelería, colaboraciones o cualquier propuesta. Sin complicaciones.</p>
+      </div>
+      <div class="contact-links up d2">
+        <a href="mailto:Mrtbusca@gmail.com" class="contact-link">Mrtbusca@gmail.com <span>Email</span></a>
+        <a href="tel:+34621194202" class="contact-link">+34 621 194 202 <span>Teléfono</span></a>
+        <a href="https://github.com/busk-marti" target="_blank" class="contact-link">github.com/busk-marti <span>GitHub</span></a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <span>Martí Buscà Torras · Mataró, Catalunya</span>
+  <span>2026</span>
+</footer>
+
+<script>
+  const cur=document.getElementById('cur'), curR=document.getElementById('curR');
+  let mx=0,my=0,rx=0,ry=0;
+  document.addEventListener('mousemove',e=>{ mx=e.clientX; my=e.clientY; cur.style.left=mx+'px'; cur.style.top=my+'px'; });
+  (function loop(){ rx+=(mx-rx)*.1; ry+=(my-ry)*.1; curR.style.left=rx+'px'; curR.style.top=ry+'px'; requestAnimationFrame(loop); })();
+  document.querySelectorAll('a').forEach(el=>{
+    el.addEventListener('mouseenter',()=>{ cur.style.transform='translate(-50%,-50%) scale(2.5)'; curR.style.width='44px'; curR.style.height='44px'; curR.style.opacity='.12'; });
+    el.addEventListener('mouseleave',()=>{ cur.style.transform='translate(-50%,-50%) scale(1)'; curR.style.width='30px'; curR.style.height='30px'; curR.style.opacity='.25'; });
+  });
+  window.addEventListener('scroll',()=> document.getElementById('nav').classList.toggle('on',scrollY>50));
+  const obs=new IntersectionObserver(e=>e.forEach(x=>{ if(x.isIntersecting) x.target.classList.add('in'); }),{threshold:.08});
+  document.querySelectorAll('.up').forEach(el=>obs.observe(el));
+  setTimeout(()=>document.querySelectorAll('.hero .up').forEach(el=>el.classList.add('in')),80);
+</script>
+</body>
+</html>
